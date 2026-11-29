@@ -173,8 +173,7 @@
             '</div>' +
             '<p class="gf-lead" style="margin:16px 0 0;font-size:14.5px;line-height:1.6;color:#3C5145;max-width:32ch">' + ABSATZ + '</p>' +
             '<div class="gf-social" style="display:flex;gap:10px;margin-top:20px">' +
-            '<a href="https://www.instagram.com/dv_galabau/" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @dv_galabau (öffnet in neuem Fenster)" style="display:inline-flex;align-items:center;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;color:#1B4332;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.7)">Instagram</a>' +
-            '<a href="https://www.facebook.com/devriesdienstleistungen" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;color:#1B4332;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.7)">Facebook</a>' +
+            '<a href="https://www.instagram.com/dv_galabau/" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @dv_galabau (öffnet in neuem Fenster)" style="display:inline-flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:999px;font-size:13px;font-weight:600;color:#1B4332;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.7)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram <span style="font-weight:500;color:#4A5F52">@dv_galabau</span></a>' +
             '</div>' +
             '</div>' +
             '<details class="gf-fold" open><summary>' + SP1.titel + '<i aria-hidden="true">▾</i></summary><div class="gf-sub">' +
