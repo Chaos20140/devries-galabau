@@ -147,7 +147,11 @@
         '.gh-pillig:hover{background:#1F5637;color:#F4F9F0}' +
         '.gh-mrow{display:flex;gap:9px}' +
         '.gh-mrow>a:first-child{flex:1 1 auto}' +
-        '.gh-mcta a.gh-mig{flex:none;width:50px;padding:0;border:1px solid rgba(16,35,26,.18);color:#1F5637;background:rgba(255,255,255,.7)}' +
+        /* Im Handy-Menue im Instagram-Farbverlauf mit weissem Symbol — sofort als
+           Instagram erkennbar (Wunsch des Betreibers). Am Rechner bleibt das Symbol
+           ruhig gruen, damit es sich in die Menueleiste einfuegt. */
+        '.gh-mcta a.gh-mig{flex:none;width:50px;padding:0;border:0;color:#FFFFFF;background:radial-gradient(circle at 30% 107%,#FDF497 0%,#FDF497 5%,#FD5949 45%,#D6249F 60%,#285AEB 90%);box-shadow:0 10px 22px -10px rgba(214,36,159,.7);transition:transform .25s ease,box-shadow .25s ease}' +
+        '.gh-mcta a.gh-mig:active{transform:scale(.96)}' +
         '.gh-mig svg{width:22px;height:22px;display:block}' +
         '.gh-cta{flex:none;position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;background:linear-gradient(140deg,#2A6E42,#123324);color:#F4F9F0;font-size:15px;font-weight:700;padding:15px 26px;border-radius:999px;border:1px solid rgba(255,255,255,.2);box-shadow:0 16px 38px -14px rgba(18,51,36,.85), inset 0 1px 0 rgba(255,255,255,.28);white-space:nowrap}' +
         '.gh-cta em{position:absolute;inset:0;background:linear-gradient(115deg,transparent 36%,rgba(255,255,255,.34) 50%,transparent 64%);transform:translateX(-120%);transition:transform .9s ease}' +
