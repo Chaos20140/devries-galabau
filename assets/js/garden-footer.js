@@ -106,14 +106,15 @@
         'a{text-decoration:none}' +
         'a:focus-visible{outline:3px solid #1B4332;outline-offset:3px;border-radius:6px}' +
         '@keyframes gfSway{0%,100%{transform:rotate(-1.7deg)}50%{transform:rotate(1.7deg)}}' +
-        /* Instagram-Knopf: Symbol in einem runden Badge im Instagram-Farbverlauf,
-           damit er auf einen Blick als Instagram erkennbar ist (Wunsch des Betreibers). */
-        '.gf-ig{display:inline-flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;border-radius:999px;font-size:14px;font-weight:600;color:#12261A;background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 26px -18px rgba(12,29,20,.45);transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s ease}' +
-        '.gf-ig:hover{transform:translateY(-2px);box-shadow:0 16px 30px -16px rgba(214,36,159,.45)}' +
-        '.gf-ig:focus-visible{outline:3px solid #1F5637;outline-offset:3px}' +
-        '.gf-ig b{flex:none;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;color:#fff;background:radial-gradient(circle at 30% 107%,#FDF497 0%,#FDF497 5%,#FD5949 45%,#D6249F 60%,#285AEB 90%)}' +
-        '.gf-ig b svg{width:18px;height:18px;display:block}' +
-        '.gf-ig s{text-decoration:none;font-weight:500;color:#4A5F52}' +
+        /* Instagram in der Fusszeile: nur das farbige Logo (Instagram-Verlauf, App-Form)
+           und daneben schlicht das Wort, ohne Knopf drumherum und ohne Handle
+           (Wunsch des Betreibers). */
+        '.gf-ig{display:inline-flex;align-items:center;gap:11px;font-size:14.5px;font-weight:500;color:#3C5145;transition:color .25s ease}' +
+        '.gf-ig:hover{color:#1F5637}' +
+        '.gf-ig:focus-visible{outline:3px solid #1F5637;outline-offset:4px;border-radius:8px}' +
+        '.gf-ig b{flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:11px;color:#fff;background:radial-gradient(circle at 30% 107%,#FDF497 0%,#FDF497 5%,#FD5949 45%,#D6249F 60%,#285AEB 90%);box-shadow:0 8px 18px -10px rgba(214,36,159,.6);transition:transform .3s cubic-bezier(.16,1,.3,1)}' +
+        '.gf-ig:hover b{transform:translateY(-2px) scale(1.04)}' +
+        '.gf-ig b svg{width:20px;height:20px;display:block}' +
         '@media (prefers-reduced-motion:reduce){*{animation:none !important}}' +
         '@media (max-width: 900px){.gf-pad{padding-left:clamp(18px,5vw,40px);padding-right:clamp(18px,5vw,40px)}.gf-tree{display:none}}' +
         /* Handy: die gezeichnete Gartenszene traegt hier nicht. Sie kostete
@@ -181,7 +182,7 @@
             '</div>' +
             '<p class="gf-lead" style="margin:16px 0 0;font-size:14.5px;line-height:1.6;color:#3C5145;max-width:32ch">' + ABSATZ + '</p>' +
             '<div class="gf-social" style="display:flex;gap:10px;margin-top:20px">' +
-            '<a class="gf-ig" href="https://www.instagram.com/dv_galabau/" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @dv_galabau (öffnet in neuem Fenster)"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg></b>Instagram <s>@dv_galabau</s></a>' +
+            '<a class="gf-ig" href="https://www.instagram.com/dv_galabau/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (öffnet in neuem Fenster)"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg></b>Instagram</a>' +
             '</div>' +
             '</div>' +
             '<details class="gf-fold" open><summary>' + SP1.titel + '<i aria-hidden="true">▾</i></summary><div class="gf-sub">' +
