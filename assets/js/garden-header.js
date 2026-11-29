@@ -6,6 +6,10 @@
    · aria-expanded am Burger, aria-current am aktiven Link, Escape schließt */
 (function () {
   const LOGO = 'assets/img/rg-logo.webp';
+  /* Einziges Social-Profil des Betriebs; Facebook auf Wunsch entfernt (11/2026).
+     Gleiche Adresse wie in garden-footer.js und kontakt.html halten. */
+  const INSTAGRAM = 'https://www.instagram.com/dv_galabau/';
+  const IG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg>';
 
   /* Eingebaute Werte als RUECKFALL. Die gepflegten Texte stehen in
      assets/js/rahmen-texte.js, damit der Seiten-Editor sie erreicht — im
@@ -127,6 +131,16 @@
         '.gh-burger{display:none;flex:none;align-items:center;justify-content:center;width:48px;height:48px;border-radius:999px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.97);box-shadow:0 12px 34px -14px rgba(9,26,17,.5);cursor:pointer;padding:0}' +
         '.gh-burger i{display:flex;flex-direction:column;gap:5px;align-items:center}' +
         '.gh-burger b{display:block;width:20px;height:2px;border-radius:2px;background:#0F2418;transition:transform .4s ease,opacity .3s ease}' +
+        /* Instagram als runder Glas-Knopf neben dem Anfrage-Knopf, im Stil der
+           Social-Symbole von andreasdevries.de (Wunsch des Betreibers, 11/2026).
+           Unter 560 px ist im Kopf kein Platz mehr (Logo + Menue + Anfrage
+           fuellen 375 px bereits) — dort steht Instagram im Menue (.gh-msocial). */
+        '.gh-social{flex:none;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:999px;border:1px solid rgba(255,255,255,.9);background:linear-gradient(150deg,rgba(255,255,255,.985),rgba(255,255,255,.94));backdrop-filter:blur(22px) saturate(1.8);box-shadow:0 12px 34px -14px rgba(9,26,17,.5), inset 0 1px 0 rgba(255,255,255,1);color:#1F5637;transition:background .3s ease,color .3s ease,transform .3s cubic-bezier(.16,1,.3,1)}' +
+        '.gh-social svg{width:21px;height:21px;display:block}' +
+        '.gh-social:hover{background:#1F5637;color:#F4F9F0;transform:translateY(-1px)}' +
+        '.gh-msocial{display:inline-flex;align-items:center;gap:11px;margin:18px 0 6px;min-height:48px;padding:0 20px 0 14px;border-radius:999px;border:1px solid rgba(16,35,26,.14);background:rgba(255,255,255,.8);font-size:15.5px;font-weight:600;color:#0F2418}' +
+        '.gh-msocial svg{width:22px;height:22px;color:#1F5637;flex:none}' +
+        '.gh-msocial s{text-decoration:none;font-weight:500;color:#4A5F52}' +
         '.gh-cta{flex:none;position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;background:linear-gradient(140deg,#2A6E42,#123324);color:#F4F9F0;font-size:15px;font-weight:700;padding:15px 26px;border-radius:999px;border:1px solid rgba(255,255,255,.2);box-shadow:0 16px 38px -14px rgba(18,51,36,.85), inset 0 1px 0 rgba(255,255,255,.28);white-space:nowrap}' +
         '.gh-cta em{position:absolute;inset:0;background:linear-gradient(115deg,transparent 36%,rgba(255,255,255,.34) 50%,transparent 64%);transform:translateX(-120%);transition:transform .9s ease}' +
         '.gh-cta:hover em{transform:translateX(120%)}' +
@@ -168,8 +182,9 @@
         '.gh-mcta a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;font-size:16px;font-weight:700;padding:0 24px;border-radius:999px}' +
         /* Sichtbarer Fokusring — im Design nicht vorhanden, fuer die
            Tastaturbedienung aber notwendig. */
-        '.gh-link:focus-visible,.gh-item:focus-visible,.gh-big:focus-visible,.gh-tog:focus-visible,.gh-burger:focus-visible,.gh-cta:focus-visible,.gh-brand:focus-visible{outline:3px solid #1F5637;outline-offset:3px}' +
-        '@media (max-width:940px){.gh-nav{display:none}.gh-burger{display:inline-flex;margin-left:auto}.gh-cta{font-size:14px;padding:13px 18px}}' +
+        '.gh-link:focus-visible,.gh-item:focus-visible,.gh-big:focus-visible,.gh-tog:focus-visible,.gh-burger:focus-visible,.gh-cta:focus-visible,.gh-brand:focus-visible,.gh-social:focus-visible,.gh-msocial:focus-visible{outline:3px solid #1F5637;outline-offset:3px}' +
+        '@media (max-width:940px){.gh-nav{display:none}.gh-social{margin-left:auto}.gh-burger{display:inline-flex}.gh-cta{font-size:14px;padding:13px 18px}}' +
+        '@media (max-width:560px){.gh-social{display:none}.gh-burger{margin-left:auto}}' +
         /* Unter 560 px faellt das erste Wort weg ("Kostenlos anfragen" ->
            "anfragen") — und stand dann klein geschrieben da. ::first-letter
            setzt genau den ersten Buchstaben gross; text-transform:capitalize
@@ -191,6 +206,7 @@
               '<span class="gh-drop">' + MORE.map(m => item(m[0], m[1])).join('') + '</span>' +
             '</span>' +
           '</span></nav>' +
+          '<a class="gh-social" href="' + INSTAGRAM + '" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @dv_galabau (öffnet in neuem Fenster)" title="Instagram: @dv_galabau">' + IG_SVG + '</a>' +
           '<button class="gh-burger" type="button" aria-label="Menü öffnen" aria-expanded="false"><i><b></b><b></b><b></b></i></button>' +
           '<a class="gh-cta" href="' + cta + '"><em></em><i></i><span class="gh-ctalabel"><span class="gh-ctaword">' + esc(KNOPF_TEIL.vorn) + '</span><span class="gh-ctarest">' + esc(KNOPF_TEIL.rest) + '</span></span></a>' +
         '</header>' +
@@ -225,6 +241,7 @@
               '</div>' +
             '</details>' +
             /* Referenzen steht in der Fusszeile; das Menue bleibt schlank. */
+            '<a class="gh-msocial" href="' + INSTAGRAM + '" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @dv_galabau (öffnet in neuem Fenster)">' + IG_SVG + '<span>Instagram <s>@dv_galabau</s></span></a>' +
           '</div>' +
           '<div class="gh-mcta">' +
             '<a href="' + cta + '" style="background:linear-gradient(140deg,#2A6E42,#123324);color:#F4F9F0">' + esc(KNOPF) + '</a>' +
